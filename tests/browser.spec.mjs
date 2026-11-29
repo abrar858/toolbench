@@ -372,6 +372,17 @@ test('password generator makes passphrases with a strength rating', async ({page
  await expect(page.locator('#pst')).toContainText('4 random words');
 });
 
+test('password generator clears stale copy after deselecting all character types', async ({page}) => {
+ await page.goto('/password-generator.html');
+ await page.locator('#pg').click();
+ await page.locator('#pu, #pw, #pd, #ps').uncheck();
+ await expect(page.locator('#pst')).toContainText('Tick at least one type of character.');
+ await expect(page.locator('#po')).toBeEmpty();
+ await expect(page.locator('#pc')).toHaveText('Copy');
+ await page.locator('#pc').click();
+ await expect(page.locator('#pc')).toHaveText('Nothing to copy');
+});
+
 test('image compressor reaches a target file size', async ({page}) => {
  await page.goto('/image-compressor.html');
  // Build a hard-to-compress 2400 × 1600 photo inside the page and hand it straight to the file input
