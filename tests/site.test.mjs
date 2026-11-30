@@ -87,6 +87,10 @@ test('financial calculators reject invalid negative rates',()=>{
  assert.match(script,/rate <= -100/);
 });
 
+test('savings calculator committed changes recalculate the main result',()=>{
+ assert.match(script,/addEventListener\(\"change\", e => \(e\.target\.closest\(\"\.aer-conv\"\) \? conv : run\)\(\)\)/);
+});
+
 test('every tool has its own static page with unique search metadata',()=>{
  const ids=[...script.matchAll(/\{id:\s*"([^"]+)"\s*,\s*cat:/g)].map(x=>x[1]);
  assert.deepEqual(TOOL_CONTENT.map(c=>c.id).sort(),[...ids].sort());
