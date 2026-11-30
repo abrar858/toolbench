@@ -375,7 +375,7 @@ test('password generator makes passphrases with a strength rating', async ({page
 test('password generator clears stale copy after deselecting all character types', async ({page}) => {
  await page.goto('/password-generator.html');
  await page.locator('#pg').click();
- await page.locator('#pu, #pw, #pd, #ps').uncheck();
+ for (const id of ['#pu', '#pw', '#pd', '#ps']) await page.locator(id).uncheck();
  await expect(page.locator('#pst')).toContainText('Tick at least one type of character.');
  await expect(page.locator('#po')).toBeEmpty();
  await expect(page.locator('#pc')).toHaveText('Copy');
