@@ -1492,7 +1492,7 @@ el.addEventListener("input",run);el.addEventListener("change",run);$("#ls-copy",
   const genChars = n => {
     const len = +$("#pl", el).value; $("#plv", el).textContent = len;
     const on = Object.keys(sets).filter(k => $("#" + k, el).checked);
-    if (!on.length) { $("#po", el).innerHTML = ""; $("#pst", el).innerHTML = `<span class="err">Tick at least one type of character.</span>`; return; }
+    if (!on.length) { last = []; $("#po", el).innerHTML = ""; $("#pc", el).textContent = "Copy"; $("#pst", el).innerHTML = `<span class="err">Tick at least one type of character.</span>`; return; }
     const active = Object.fromEntries(on.map(k => [k, $("#pa", el).checked ? sets[k].replace(/[Il1O0]/g, "") : sets[k]]));
     const pool = on.map(k => active[k]).join(""), one = () => { let p; do { p = Array.from({length: len}, () => pool[rnd(pool.length)]).join(""); } while (!on.every(k => [...p].some(c => active[k].includes(c)))); return p; };
     showAll(Array.from({length: n}, one), len * Math.log2(pool.length), `${len} characters`);
