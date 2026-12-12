@@ -893,7 +893,8 @@ test('unix timestamp converter gives Discord timestamp codes', async ({page}) =>
 
 test('signature guide is reachable from Sign PDF and links back', async ({page}) => {
  await page.goto('/sign-pdf.html');
- await page.locator('a[href="electronic-vs-digital-signature.html"]').click();
+ await expect(page.locator('.tool-aside a[href="electronic-vs-digital-signature.html"]')).toHaveCount(1);
+ await page.locator('article a[href="electronic-vs-digital-signature.html"]').first().click();
  await expect(page.locator('main h1')).toHaveText('Electronic vs digital signatures');
  await expect(page.locator('.tool-meta')).toContainText('Updated 18 November 2026');
  await expect(page.locator('.guide table tbody tr')).toHaveCount(5);
@@ -1409,4 +1410,20 @@ test('salary pages answer good-salary, employer cost and pay-rise questions; new
  await expect(page.locator('article a[href="how-early-settlement-figures-work.html"]')).toHaveCount(1);
  await page.goto('/excel-to-csv.html');
  await expect(page.locator('article a[href="save-excel-as-csv-utf8.html"]')).toHaveCount(1);
+});
+
+test('guides hub lists every guide, guides link to tools and tools link back', async ({page}) => {
+ await page.goto('/guides.html');
+ const links = page.locator('.guide-list a');
+ await expect(links).toHaveCount(8);
+ for (const [guide, tool] of [['how-long-to-pay-off-mortgage.html', 'mortgage-overpayment-calculator.html'], ['how-savings-interest-is-calculated.html', 'savings-calculator.html'], ['extract-pages-from-pdf-guide.html', 'extract-pdf-pages.html'], ['word-to-pdf-without-losing-formatting.html', 'word-to-pdf.html']]) {
+  await expect(page.locator(`.guide-list a[href="${guide}"]`)).toHaveCount(1);
+  await page.goto('/' + guide);
+  await expect(page.locator('.crumbs a[href="guides.html"], nav a[href="guides.html"]').first()).toBeVisible();
+  await expect(page.locator(`.guide-cta a[href="${tool}"]`)).toHaveCount(1);
+  await page.goto('/' + tool);
+  await expect(page.locator(`.tool-aside a[href="${guide}"]`)).toHaveCount(1);
+  await page.goto('/guides.html');
+ }
+ await expect(page.locator('footer a[href="guides.html"]')).toHaveCount(1);
 });

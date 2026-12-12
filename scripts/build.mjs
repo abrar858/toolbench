@@ -137,7 +137,7 @@ const footer = current => `<footer class="site-foot"><div class="wrap">
   <nav class="foot-cats" aria-label="Tool categories">${footCats(current)}</nav>
   <div class="foot-bar">
     <p>© <span id="yr">2026</span> <span class="sn">${SITE}</span> · Finance results are estimates for guidance only, not financial advice.</p>
-    <p class="foot-links"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="automation-builder.html">Automations</a></p>
+    <p class="foot-links"><a href="guides.html">Guides</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="automation-builder.html">Automations</a></p>
   </div>
 </div></footer>`;
 
@@ -216,6 +216,7 @@ ${headerFor(c.id)}
   <aside class="tool-aside"><div class="tool-aside-inner">
     ${toc([howTo, ...c.sections.map(s => s[0]), ...(c.id === "take-home-pay" ? [salaryHeading] : []), "Frequently asked questions"])}
     ${asideLinks("Related tools", related.map(r => [r.name, byId.get(r.id).slug]))}
+    ${(() => { const gs = GUIDES.filter(g => g.related[0] === c.id || g.related.includes(c.id)); return gs.length ? asideLinks("Guides", gs.map(g => [g.h1, g.slug])) : ""; })()}
   </div></aside>
   </div>
 </div>
@@ -646,8 +647,112 @@ GUIDES.push({
     ["Why does my CSV open in one column?", "The program is expecting a different separator. Try saving with semicolons, or import the file and choose comma as the delimiter."],
   ],
 });
+GUIDES.push({
+  slug: "how-long-to-pay-off-mortgage.html",
+  title: "How Long Will It Take to Pay Off My Mortgage? (UK Guide)",
+  description: "Work out how many years are left on your mortgage, how overpaying or a lump sum shortens it, and how much interest you'd save. Worked UK examples.",
+  h1: "How long will it take to pay off my mortgage?",
+  lede: "The time left on a repayment mortgage depends on three numbers: what you owe, your interest rate and what you pay each month. Here's how to work it out, how much sooner overpaying gets you there, and what to check before you overpay.",
+  updated: "2026-12-12", updatedText: "12 December 2026",
+  related: ["mortgage-overpayment", "loan-calculator", "savings-calculator"],
+  cta: ["Work out your mortgage-free date", "mortgage-overpayment-calculator.html"],
+  sections: [
+    ["The quick answer", `<p>Your annual mortgage statement shows the balance and the remaining term. If you know the balance, the interest rate and your monthly payment, the number of months left is:</p><p><strong>months = −ln(1 − r × balance ÷ payment) ÷ ln(1 + r)</strong>, where r is the yearly rate divided by 1,200.</p><p>The <a href="mortgage-overpayment-calculator.html">mortgage overpayment calculator</a> does this for you, and shows the year-by-year balance.</p>`],
+    ["Worked example", `<p>You owe <strong>£150,000 at 4.5%</strong> and pay <strong>£1,000 a month</strong>. It will take <strong>18 years 5 months</strong> to clear, and you'll pay about <strong>£70,861</strong> in interest.</p><p>Pay <strong>£1,200 a month</strong> instead and it's cleared in <strong>14 years 1 month</strong>, with about £52,787 of interest: over four years sooner and about £18,074 less interest.</p>`],
+    ["Ways to be mortgage-free sooner", `<ul><li><strong>Overpay each month.</strong> Even small amounts help most early on, when much of each payment is interest. On a £200,000, 4.5%, 25-year mortgage, £200 a month extra clears it in 18 years 11 months and saves about £36,280.</li><li><strong>Pay a lump sum.</strong> Ask your lender whether it shortens the term or lowers the payment; shortening the term saves more interest.</li><li><strong>Choose a shorter term when you remortgage.</strong> Payments go up, but total interest falls sharply.</li><li><strong>Set a target.</strong> To clear the same £200,000 in 15 years instead of 25, you'd need to overpay about £418 a month.</li></ul>`],
+    ["Check before you overpay", `<ul><li><strong>Early repayment charges.</strong> Many fixed and tracker deals let you overpay up to 10% of the balance a year without a charge; above that a fee applies. Check your mortgage offer.</li><li><strong>Keep an emergency fund.</strong> Money paid into a mortgage is hard to get back.</li><li><strong>Compare with savings.</strong> Overpaying earns your mortgage rate, risk-free. If savings pay more after tax, saving may be better; see <a href="how-savings-interest-is-calculated.html">how savings interest is calculated</a>.</li></ul><p>This is general information, not financial advice.</p>`],
+  ],
+  faqs: [
+    ["How do I find out how long is left on my mortgage?", "Your annual statement shows the balance and remaining term, and most lenders show it in their app. You can also enter your balance, rate and years left into the mortgage overpayment calculator."],
+    ["How much quicker will I pay off my mortgage if I overpay?", "It depends on the balance and rate. On £150,000 at 4.5%, paying £1,200 a month instead of £1,000 clears it over four years sooner."],
+    ["Is it better to overpay my mortgage or save?", "Overpaying saves interest at your mortgage rate with no risk. Saving keeps the money available. Keep an emergency fund first, then compare your mortgage rate with what savings pay after tax."],
+  ],
+}, {
+  slug: "how-savings-interest-is-calculated.html",
+  title: "How Savings Interest Is Calculated in the UK (AER & Tax)",
+  description: "How UK banks work out savings interest: AER and gross rates, monthly or yearly interest, worked examples, and how much is tax-free in 2026/27.",
+  h1: "How savings interest is calculated in the UK",
+  lede: "Savings rates are quoted as AER, but interest can be paid monthly or yearly, and some of it may be taxed. Here's how the interest is worked out, how much you'd earn on common amounts, and how much you can earn tax-free in 2026/27.",
+  updated: "2026-12-12", updatedText: "12 December 2026",
+  related: ["savings-calculator", "mortgage-overpayment", "take-home-pay"],
+  cta: ["Work out your savings interest", "savings-calculator.html"],
+  sections: [
+    ["AER and the gross rate", `<p>The <strong>AER</strong> (annual equivalent rate) shows what you'd earn over a year with interest added, so accounts that pay monthly and yearly can be compared fairly. The <strong>gross rate</strong> is the rate used for each interest payment before compounding.</p><p>For an account paying interest yearly, the two are the same. For one paying monthly, a 4% gross rate is about <strong>4.07% AER</strong>, because each month's interest also earns interest.</p>`],
+    ["Worked examples", `<ul><li><strong>£50,000 at 4% AER</strong> earns <strong>£2,000</strong> over a year. Paid monthly, the first month's interest is about £163.69.</li><li><strong>£1,000 plus £100 a month at 4% AER for 10 years</strong>: you pay in £13,000 and finish with about <strong>£16,150</strong>, so about £3,150 is interest.</li></ul><p>Use the <a href="savings-calculator.html">savings calculator</a> for your own figures, or to convert a gross rate to AER.</p>`],
+    ["How much interest is tax-free (2026/27)", `<ul><li><strong>Personal Savings Allowance:</strong> £1,000 a year for basic-rate taxpayers, £500 for higher-rate and £0 for additional-rate.</li><li><strong>Starting rate for savings:</strong> up to £5,000 of interest tax-free if your other income is under £17,570. Every £1 of other income above the £12,570 Personal Allowance reduces it by £1.</li><li><strong>ISAs:</strong> interest in an ISA is tax-free and doesn't count towards these allowances. You can pay in up to £20,000 in 2026/27.</li></ul><p><strong>Example:</strong> £2,000 of interest. A basic-rate taxpayer pays tax on £1,000 at 20%: <strong>£200</strong>. A higher-rate taxpayer pays tax on £1,500 at 40%: <strong>£600</strong>. Banks pay interest without tax taken off; HMRC usually collects it through your tax code.</p><p>Savings tax rules are changing; check <a href="https://www.gov.uk/apply-tax-free-interest-on-savings">GOV.UK: tax on savings interest</a> for the current position.</p>`],
+    ["Choosing an account", `<ul><li><strong>Easy access:</strong> withdraw any time; the rate can change.</li><li><strong>Notice accounts:</strong> a higher rate in return for giving notice before withdrawals.</li><li><strong>Fixed-rate bonds:</strong> a fixed rate for a set term; usually no withdrawals.</li><li><strong>Regular savers:</strong> high rates on limited monthly deposits, so the interest on the whole year is much lower than the headline rate suggests.</li></ul><p>Savings with UK-authorised banks are protected up to the FSCS limit per person, per banking group. This is general information, not financial advice.</p>`],
+  ],
+  faqs: [
+    ["How much interest will I get on £50,000?", "At 4% AER, £2,000 a year. Interest paid monthly comes to about £164 in the first month and grows slightly as it compounds."],
+    ["Do I pay tax on savings interest?", "Only on interest above your allowances: £1,000 a year for basic-rate taxpayers and £500 for higher-rate in 2026/27, plus up to £5,000 under the starting rate if your other income is low. ISA interest is tax-free."],
+    ["What's the difference between AER and gross rate?", "The gross rate is applied to each interest payment. AER shows the yearly result once interest is compounded, so it's the fair way to compare accounts."],
+  ],
+}, {
+  slug: "extract-pages-from-pdf-guide.html",
+  title: "How to Extract Pages from a PDF on Windows, Mac and Phone",
+  description: "Save just the pages you need from a PDF on Windows, Mac, iPhone or Android, free and without Adobe, and how to keep links and quality intact.",
+  h1: "How to extract pages from a PDF",
+  lede: "You don't need Adobe Acrobat to save a few pages of a PDF as a new file. Here are the free ways on Windows, Mac, iPhone and Android, and when it's better to use a page extractor instead of printing to PDF.",
+  updated: "2026-12-12", updatedText: "12 December 2026",
+  related: ["extract-pages", "split-pdf", "delete-pdf-pages"],
+  cta: ["Extract PDF pages now", "extract-pdf-pages.html"],
+  sections: [
+    ["The quickest way on any device", `<p>Open <a href="extract-pdf-pages.html">Extract PDF pages</a>, choose your PDF, click the page thumbnails you want, or type ranges like <code>1-3, 5</code>, and save them as one new PDF or one PDF per page. It works in your browser on a computer or phone, and the file isn't uploaded.</p>`],
+    ["Windows (Edge or Chrome)", `<ol><li>Open the PDF in Microsoft Edge or Chrome.</li><li>Press <kbd>Ctrl</kbd>+<kbd>P</kbd>.</li><li>Choose <strong>Microsoft Print to PDF</strong> (Edge) or <strong>Save as PDF</strong> (Chrome) as the printer.</li><li>Under <em>Pages</em>, enter the pages you want, for example 2-4.</li><li>Save the new file.</li></ol>`],
+    ["Mac (Preview)", `<ol><li>Open the PDF in Preview and choose <strong>View › Thumbnails</strong>.</li><li>Select the pages you want (hold <kbd>Cmd</kbd> to pick several).</li><li>Drag them onto the desktop: Preview creates a new PDF with just those pages.</li></ol><p>Or choose <strong>File › Print</strong>, set the page range, then <strong>PDF › Save as PDF</strong>.</p>`],
+    ["iPhone, iPad and Android", `<ul><li><strong>iPhone or iPad:</strong> open the PDF in Files, tap Share › Print, choose the page range, then tap Share again in the print preview and Save to Files.</li><li><strong>Android:</strong> open the PDF in Chrome or Google Drive, choose Print, set the printer to Save as PDF, pick the pages and save.</li></ul>`],
+    ["Print to PDF or a page extractor?", `<p>Printing to PDF re-creates the pages, so clickable links, form fields and bookmarks are often lost, and scanned pages can change size. A page extractor copies the original pages as they are, so text stays selectable and nothing is re-compressed. Use a page extractor for forms, contracts and anything with links; printing is fine for a quick copy of a page or two.</p><p>To split a long PDF into several files instead, use <a href="split-pdf.html">Split PDF</a>; to remove pages and keep the rest, use <a href="delete-pdf-pages.html">Delete PDF pages</a>.</p>`],
+  ],
+  faqs: [
+    ["How do I extract one page from a PDF for free?", "Use Extract PDF pages and click the page you want, or print the PDF to PDF and enter that page number as the page range."],
+    ["Can I extract pages from a PDF without Adobe?", "Yes. Use a browser-based page extractor, Preview on a Mac, or print to PDF from Edge, Chrome, an iPhone or Android."],
+    ["Does extracting pages reduce quality?", "Not with a page extractor, which copies the pages as they are. Printing to PDF can lose links, form fields and bookmarks."],
+  ],
+}, {
+  slug: "word-to-pdf-without-losing-formatting.html",
+  title: "Word to PDF Without Losing Formatting: Fonts, Images, Layout",
+  description: "Convert a Word DOCX to PDF and keep fonts, images, page breaks and links intact. The best export settings in Word, Google Docs and online converters.",
+  h1: "Convert Word to PDF without losing formatting",
+  lede: "A PDF should look exactly like your Word document, but fonts, images and page breaks can shift in conversion. Here's why that happens and the settings that keep the layout intact.",
+  updated: "2026-12-12", updatedText: "12 December 2026",
+  related: ["word-to-pdf", "compress-pdf", "merge-pdf"],
+  cta: ["Convert Word to PDF now", "word-to-pdf.html"],
+  sections: [
+    ["The most faithful way: export from Word", `<p>If you have Word, use <strong>File › Save As</strong> (or Save a Copy) and choose <strong>PDF</strong>, or <strong>File › Export › Create PDF/XPS</strong>. Word lays out the document itself, so the PDF matches what you see. Click <em>Options</em> to choose the pages, whether to include comments and tracked changes, and whether to create bookmarks from headings.</p>`],
+    ["Why formatting changes, and how to fix it", `<ul><li><strong>Different fonts:</strong> a converter that doesn't have your fonts substitutes others, so lines and pages reflow. Convert on the computer where the document was written, or use common fonts such as Calibri, Arial or Times New Roman.</li><li><strong>Page breaks move:</strong> check the paper size. A document set to US Letter becomes slightly different on A4; set <em>Layout › Size</em> to A4 before exporting.</li><li><strong>Blurry images:</strong> Word compresses pictures by default. Turn on <em>File › Options › Advanced › Do not compress images in file</em> before exporting.</li><li><strong>Comments or tracked changes appear:</strong> in the export options, choose <em>Document</em> rather than <em>Document showing markup</em>, or accept the changes first.</li><li><strong>Links stop working:</strong> exporting keeps hyperlinks; printing to PDF usually doesn't.</li></ul>`],
+    ["Without Word", `<ul><li><strong>Google Docs:</strong> open the DOCX from Google Drive, then <em>File › Download › PDF document</em>. Good for simple documents; complex layouts may shift.</li><li><strong>Pages on a Mac:</strong> open the DOCX, then <em>File › Export To › PDF</em>.</li><li><strong>In your browser:</strong> <a href="word-to-pdf.html">ToolsBravo's Word to PDF</a> converts headings, paragraphs, lists, tables, links and images without uploading the file, then saves the PDF with your browser's print dialog. Text boxes, columns, headers and footers may not match Word exactly, so for those, export from Word.</li></ul>`],
+    ["Checking the PDF", `<p>Open the PDF and check page count, page breaks, images and links before you send it. If the file is too big for an email or upload form, use <a href="compress-pdf.html">Compress PDF</a>.</p>`],
+  ],
+  faqs: [
+    ["Why does my Word document look different as a PDF?", "Usually because the converter doesn't have your fonts or uses a different paper size, so text reflows. Exporting from Word on your own computer avoids both."],
+    ["How do I keep image quality when saving Word as PDF?", "Turn on Do not compress images in file under File › Options › Advanced before exporting."],
+    ["Does saving as PDF keep hyperlinks?", "Exporting from Word or Google Docs keeps them. Printing to PDF usually doesn't."],
+  ],
+});
+function guidesHub() {
+  const slug = "guides.html", url = ORIGIN + slug, trail = [[SITE, "./"], ["Guides", slug]];
+  const items = GUIDES.map(g => `<li><a href="${g.slug}"><strong>${esc(g.h1)}</strong></a><br><span class="muted">${esc(g.description)}</span></li>`).join("");
+  return `${head({title: `Guides: PDFs, Office Files and UK Money | ${SITE}`, description: "Free, practical guides to PDFs, Word and Excel files and UK money: mortgages, savings, loan and car finance settlement, signatures and more.", url})}
+${ld(crumbsLd(trail))}
+${ld({"@context": "https://schema.org", "@type": "CollectionPage", name: "Guides", url, inLanguage: "en-GB", hasPart: GUIDES.map(g => ({"@type": "Article", headline: g.h1, url: ORIGIN + g.slug}))})}
+</head>
+<body>
+${header}
+<main id="app" tabindex="-1">
+<div class="wrap tool">
+  ${crumbs(trail)}
+  ${toolHead({eyebrow: "GUIDES", h1: "Guides", lede: "Practical, step-by-step guides that go with the tools: written from real questions, checked against official sources and kept up to date."})}
+  <article class="guide prose"><ul class="guide-list">${items}</ul></article>
+</div>
+</main>
+${footer(null)}
+<script src="assets/tools.js"></script>
+</body>
+</html>
+`;
+}
 function guidePage(g) {
-  const url = ORIGIN + g.slug, trail = [[SITE, "./"], ...g.trail, [g.h1, g.slug]], titles = g.sections.map(([t]) => t).concat("Frequently asked questions");
+  const url = ORIGIN + g.slug, trail = [[SITE, "./"], ["Guides", "guides.html"], [g.h1, g.slug]], titles = g.sections.map(([t]) => t).concat("Frequently asked questions");
   return `${head({title: g.title, description: g.description, url})}
 ${ld(crumbsLd(trail))}
 ${ld({"@context": "https://schema.org", "@type": "Article", headline: g.h1, description: g.description, url, inLanguage: "en-GB", dateModified: g.updated, datePublished: g.updated,
@@ -678,7 +783,7 @@ ${footer(null)}
 `;
 }
 
-const pages = ["", ...TOOL_CONTENT.map(c => c.slug), "salary-after-tax.html", ...SALARIES.map(salarySlug), "automation-builder.html", ...GUIDES.map(g => g.slug), "about.html", "privacy.html"];
+const pages = ["", ...TOOL_CONTENT.map(c => c.slug), "salary-after-tax.html", ...SALARIES.map(salarySlug), "automation-builder.html", "guides.html", ...GUIDES.map(g => g.slug), "about.html", "privacy.html"];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map(p => `  <url><loc>${ORIGIN}${p}</loc></url>`).join("\n")}
@@ -702,6 +807,7 @@ const outputs = {"sitemap.xml": sitemap, "index.html": home, "404.html": notFoun
 for (const c of TOOL_CONTENT) outputs[c.slug] = toolPage(c);
 for (const p of PROSE) outputs[p.slug] = prosePage(p);
 for (const g of GUIDES) outputs[g.slug] = guidePage(g);
+outputs["guides.html"] = guidesHub();
 outputs["automation-builder.html"] = automationPage();
 for (const id of Object.keys(EMBEDS)) outputs["embed/" + byId.get(id).slug] = embedPage(id);
 SALARIES.forEach((g, i) => { outputs[salarySlug(g)] = salaryPage(g, i); });
