@@ -794,3 +794,8 @@ input.ep-field[type=checkbox],input.ep-field[type=radio]{accent-color:var(--teal
  .byline{margin:6px 0 14px;font-size:.8rem}
  .byline .bl-extra{display:none}
 }
+
+/* Guides hub */
+.guide-list{list-style:none;padding:0;display:grid;gap:14px}
+.guide-list li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.guide-list .muted{color:var(--muted);font-size:.93rem}
