@@ -2,6 +2,16 @@
 
 Newest first. Record what changed, how it was tested, and what Search Console showed — including "no data yet".
 
+## 2026-12-16 — Impressions fell to zero after the December spam update; salary pages set to noindex
+
+**Search Console:** 409–625 impressions a day to 9 Dec (average position about 61, first click on 2 Dec from the PCP guide), then 2 on 10 Dec and 0 from 11 to 16 Dec. VoiceDost in the same account reported normally to 16 Dec, so this is not a reporting delay. No manual action. `site:toolsbravo.com` still lists pages, but they no longer rank (for example "convert excel to csv online free", previously about 8th, is off page 1). No site changes between 5 and 12 Dec.
+
+**Likely cause:** Google's December 2026 spam update (8–9 Dec, per the Search Status Dashboard as reported by Search Engine Roundtable and PPC Land). The strongest scaled-content pattern on the site was 30 salary pages generated from one template.
+
+**Changed:** the 30 `/NNNNN-after-tax.html` pages are now `noindex,follow` and removed from the sitemap (84 → 64 URLs). They stay on the site for visitors, linked from the salary table, which remains indexed. Nothing else changed, so the effect can be measured.
+
+**Measure:** daily impressions in Search Console. Recovery after a spam-update demotion can take weeks to months after the fix; review in mid-January and again in February before changing anything else.
+
 ## 2026-11-28 — Indexing jump; car finance settlement
 
 **Search Console:** page indexing (report of 23 Nov) 80 indexed, up from 39; crawled-not-indexed 17 → 0; 5 discovered-not-indexed (£45k, £48k, £125k, £150k, URL encoder; £45k since indexed). 23–27 Nov: about 470 impressions a day (from about 300), 528 queries, 0 clicks, average position 59.6. New pages: mortgage overpayment 498 impressions (51.8), early loan settlement 466 (54.5). New query cluster: car finance settlement ("car finance settlement calculator" 65.3, "paying off car finance early calculator uk" 66.5, "pcp early settlement calculator" 84.5, "personal loan settlement calculator" 31.7). Indexing requested: £125k, £48k, £150k, URL encoder, budget planner, hours calculator.
