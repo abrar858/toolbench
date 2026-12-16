@@ -43,14 +43,15 @@ const tool = id => TOOLS.find(t => t.id === id);
 const salarySlug = g => `${g}-after-tax.html`;
 
 /* ---------- shared page parts ---------- */
-const head = ({title, description, url, ogTitle = title}) => `<!doctype html>
+// noindex: a page people can use but that should stay out of search results.
+const head = ({title, description, url, ogTitle = title, noindex = false}) => `<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${url ? `<meta name="robots" content="index,follow,max-image-preview:large">
+${url ? `<meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}">
 <link rel="canonical" href="${url}">` : `<meta name="robots" content="noindex">`}
 <meta name="theme-color" content="#0B2545">
 <meta property="og:type" content="website">
@@ -290,7 +291,9 @@ function salaryPage(g, i) {
   ];
   const panel = tool("take-home-pay").ui.replace('id="sg" inputmode="decimal" value="30000"', `id="sg" inputmode="decimal" value="${g}"`)
     .replace('id="sp" inputmode="decimal" value="5"', 'id="sp" inputmode="decimal" value="0"');
-  return `${head({title: `${title} | ${SITE}`, description, url, ogTitle: title})}
+  // Kept for visitors but out of search: Google treated 30 pages from one template as scaled content
+  // (impressions fell to zero after the December 2026 spam update). The salary table stays indexed.
+  return `${head({title: `${title} | ${SITE}`, description, url, ogTitle: title, noindex: true})}
 ${ld(crumbsLd(trail))}
 ${ld(faqLd(faqs))}
 </head>
@@ -783,7 +786,7 @@ ${footer(null)}
 `;
 }
 
-const pages = ["", ...TOOL_CONTENT.map(c => c.slug), "salary-after-tax.html", ...SALARIES.map(salarySlug), "automation-builder.html", "guides.html", ...GUIDES.map(g => g.slug), "about.html", "privacy.html"];
+const pages = ["", ...TOOL_CONTENT.map(c => c.slug), "salary-after-tax.html", "automation-builder.html", "guides.html", ...GUIDES.map(g => g.slug), "about.html", "privacy.html"];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map(p => `  <url><loc>${ORIGIN}${p}</loc></url>`).join("\n")}

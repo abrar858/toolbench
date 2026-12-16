@@ -151,7 +151,9 @@ test('salary pages agree with the take-home pay calculator',()=>{
   for(const v of [r.net,r.net/12,r.tax,r.ni]) assert.ok(page.includes('£'+money(v)),g+': £'+money(v));
   assert.ok(page.includes('<link rel="canonical" href="https://toolsbravo.com/'+g+'-after-tax.html">'));
   assert.ok(page.includes('id="sg" inputmode="decimal" value="'+g+'"'),'calculator prefilled for '+g);
-  assert.ok(sm.includes('/'+g+'-after-tax.html</loc>'));
+  // Individual salary pages are kept for visitors but out of search (noindex) and out of the sitemap.
+  assert.ok(page.includes('<meta name="robots" content="noindex,follow">'),g+': noindex');
+  assert.ok(!sm.includes('/'+g+'-after-tax.html</loc>'),g+': not in sitemap');
  }
 });
 
