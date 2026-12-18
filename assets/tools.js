@@ -1803,8 +1803,9 @@ el.addEventListener("input",run);el.addEventListener("change",run);$("#ls-copy",
  init(el) {
   let sched = [];
   const run = () => {
-    const P = num($("#la", el).value), apr = num($("#lr", el).value), r = apr / 1200, years = Number($("#ly", el).value), months = Number($("#lm", el).value), n = years * 12 + months, o = $("#lo", el), extra = num($("#lx", el).value) || 0;
+    const P = num($("#la", el).value), apr = num($("#lr", el).value), r = apr / 1200, years = Number($("#ly", el).value), months = Number($("#lm", el).value), n = years * 12 + months, o = $("#lo", el), extraRaw = $("#lx", el).value.trim(), extra = extraRaw ? num(extraRaw) : 0;
     if (!(P > 0) || !Number.isFinite(apr) || apr < 0 || !Number.isInteger(years) || years < 0 || !Number.isInteger(months) || months < 0 || months > 11 || !(n > 0) || n > 1200) return o.innerHTML = `<p class="err">Enter a positive amount, non-negative APR, and a term of 1–1,200 months (extra months 0–11).</p>`;
+    if (extraRaw && !Number.isFinite(extra)) return o.innerHTML = `<p class="err">Enter a valid monthly overpayment or leave it blank.</p>`;
     if (extra < 0) return o.innerHTML = `<p class="err">Overpayments can't be negative.</p>`;
     const lump = num($("#ll", el).value) || 0, lumpAt = Number($("#llm", el).value), settleRaw = $("#ls", el).value.trim(), settleAt = settleRaw ? Number(settleRaw) : 0;
     if (lump < 0) return o.innerHTML = `<p class="err">The lump sum can't be negative.</p>`;
