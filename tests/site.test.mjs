@@ -157,6 +157,14 @@ test('salary pages agree with the take-home pay calculator',()=>{
  }
 });
 
+test('temporary re-crawl sitemap lists exactly the noindexed salary pages',()=>{
+ const locs=[...readPage('sitemap-salary-recrawl.xml').matchAll(/<loc>https:\/\/toolsbravo\.com\/([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
+ const pages=readdirSync(new URL('../',import.meta.url)).filter(f=>/^\d+-after-tax\.html$/.test(f)).sort();
+ assert.deepEqual(locs,pages);
+ for(const p of locs)assert.ok(readPage(p).includes('content="noindex,follow"'),p+': noindex');
+ assert.ok(!readPage('robots.txt').includes('sitemap-salary-recrawl'),'submitted by hand, not advertised in robots.txt');
+});
+
 test('every page has social image, icon and a single canonical',()=>{
  for(const p of ['index.html','about.html','privacy.html','automation-builder.html','salary-after-tax.html',...TOOL_CONTENT.map(c=>c.slug)]){
   const page=readPage(p);
