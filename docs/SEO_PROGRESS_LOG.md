@@ -2,13 +2,21 @@
 
 Newest first. Record what changed, how it was tested, and what Search Console showed — including "no data yet".
 
+## 2026-12-26 — Fix not picked up yet; temporary re-crawl sitemap
+
+**Search Console:** ToolsBravo 0–1 impressions a day (4 in total, 17–26 Dec). Page indexing (21 Dec): 87 indexed, only 1 excluded by noindex, so Google has not re-crawled most salary pages. No manual action or security issue. External links: 0.
+
+**Context:** Google's December core update ran 2–18 Dec with the spam update (8–9 Dec) inside it, so either could be behind the drop. The salary pages are a suspect, not a proven cause.
+
+**Changed:** `sitemap-salary-recrawl.xml` lists only the 28 noindexed salary pages, to prompt a re-crawl. Taking them out of the main sitemap on 16 Dec removed a reason for Google to revisit them. Submit it in Search Console; delete it there and from the build once "Excluded by noindex" reaches about 28.
+
 ## 2026-12-16 — Impressions fell to zero after the December spam update; salary pages set to noindex
 
 **Search Console:** 409–625 impressions a day to 9 Dec (average position about 61, first click on 2 Dec from the PCP guide), then 2 on 10 Dec and 0 from 11 to 16 Dec. VoiceDost in the same account reported normally to 16 Dec, so this is not a reporting delay. No manual action. `site:toolsbravo.com` still lists pages, but they no longer rank (for example "convert excel to csv online free", previously about 8th, is off page 1). No site changes between 5 and 12 Dec.
 
-**Likely cause:** Google's December 2026 spam update (8–9 Dec, per the Search Status Dashboard as reported by Search Engine Roundtable and PPC Land). The strongest scaled-content pattern on the site was 30 salary pages generated from one template.
+**Likely cause:** Google's December 2026 spam update (8–9 Dec, per the Search Status Dashboard as reported by Search Engine Roundtable and PPC Land). The strongest scaled-content pattern on the site was 28 salary pages generated from one template.
 
-**Changed:** the 30 `/NNNNN-after-tax.html` pages are now `noindex,follow` and removed from the sitemap (84 → 64 URLs). They stay on the site for visitors, linked from the salary table, which remains indexed. Nothing else changed, so the effect can be measured.
+**Changed:** the 28 `/NNNNN-after-tax.html` pages are now `noindex,follow` and removed from the sitemap (92 → 64 URLs). They stay on the site for visitors, linked from the salary table, which remains indexed. Nothing else changed, so the effect can be measured.
 
 **Measure:** daily impressions in Search Console. Recovery after a spam-update demotion can take weeks to months after the fix; review in mid-January and again in February before changing anything else.
 

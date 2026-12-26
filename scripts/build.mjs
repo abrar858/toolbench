@@ -291,7 +291,7 @@ function salaryPage(g, i) {
   ];
   const panel = tool("take-home-pay").ui.replace('id="sg" inputmode="decimal" value="30000"', `id="sg" inputmode="decimal" value="${g}"`)
     .replace('id="sp" inputmode="decimal" value="5"', 'id="sp" inputmode="decimal" value="0"');
-  // Kept for visitors but out of search: Google treated 30 pages from one template as scaled content
+  // Kept for visitors but out of search: 28 pages from one template look like scaled content
   // (impressions fell to zero after the December 2026 spam update). The salary table stays indexed.
   return `${head({title: `${title} | ${SITE}`, description, url, ogTitle: title, noindex: true})}
 ${ld(crumbsLd(trail))}
@@ -806,7 +806,14 @@ const home = read("index.html")
   .replace(/<main id="app" tabindex="-1">[\s\S]*?<\/main>/, () => `<main id="app" tabindex="-1">${homeCtx.HOME}</main>`)
   .replace(/<footer[\s\S]*?<\/footer>/, () => footer(null));
 
-const outputs = {"sitemap.xml": sitemap, "index.html": home, "404.html": notFound, "salary-after-tax.html": salaryHub()};
+// Temporary: lists only the noindexed salary pages so Google re-crawls them and sees the noindex.
+// Submitted by hand in Search Console, not in robots.txt. Remove once they have left the index.
+const recrawlSitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${SALARIES.map(g => `  <url><loc>${ORIGIN}${salarySlug(g)}</loc><lastmod>2026-12-16</lastmod></url>`).join("\n")}
+</urlset>
+`;
+const outputs = {"sitemap.xml": sitemap, "sitemap-salary-recrawl.xml": recrawlSitemap, "index.html": home, "404.html": notFound, "salary-after-tax.html": salaryHub()};
 for (const c of TOOL_CONTENT) outputs[c.slug] = toolPage(c);
 for (const p of PROSE) outputs[p.slug] = prosePage(p);
 for (const g of GUIDES) outputs[g.slug] = guidePage(g);
